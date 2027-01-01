@@ -1,0 +1,49 @@
+name: Publicar guia do FGI
+on:
+  push:
+    branches: [gh-pages]
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar e verificar o guia e os vídeos
+        env:
+          PACOTE: FGI-guia-videos-pt-en-es-fr.zip
+          VERSAO: guia-5.0.0
+          SHA256: 4a9825dfe4a1be6995ae4a6cf506b0a938afb5d0b3f82ccc31079f60ef8d7e26
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 --output "$PACOTE" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$VERSAO/$PACOTE"
+          printf '%s  %s\n' "$SHA256" "$PACOTE" | sha256sum --check --strict
+          unzip -q "$PACOTE" -d site
+          test -f site/index.html
+          test "$(find site/videos -name '*.webm' -type f | wc -l)" -eq 56
+          test "$(find site/videos -name '*.mp4' -type f | wc -l)" -eq 56
+      - name: Preparar o site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: site
+
+  publicar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicacao
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
