@@ -1,49 +1,74 @@
-# This file contains metadata for your plugin.
-
-# This file should be included when you package your plugin.# Mandatory items:
-
 [general]
 name=QGIS Fast Grid Inspection (FGI)
-qgisMinimumVersion=3.28
-qgisMaximumVersion=3.99
-description=This plugin aims to allow the generation and classification of samples from predefined regions.
-version=4.0.2
+version=5.0.0
+qgisMinimumVersion=3.44
+qgisMaximumVersion=4.99
+description=Classify land use and land cover in cells, points and areas using imagery from different sources and dates.
+about=Fast Grid Inspection helps QGIS users classify land use and land cover by cell, point or area. Create grids, place points or draw and segment a local raster. Compare imagery side by side, check Esri acquisition dates and choose Wayback releases. Open Google Earth at the sample location in a browser. Configure sources, classes and shortcuts. Review pending samples and export GeoPackage, CSV or area GeoTIFF files.
+    LAPIG/UFG used FGI for Global Pasture Watch in partnership with WRI and OpenGeoHub. The team also used FGI for the Atlas dos Remanescentes de Vegetação do Estado de Goiás.
+    Local processing uses GDAL and NumPy in the QGIS Python environment. Online imagery and metadata services require an internet connection.
+tags=FGI, sampling, visual inspection, land cover, pasture, grid, points, segmentation, raster, Esri Wayback, Google Earth
+description[pt]=Classifique células, pontos e áreas de uso e cobertura da terra com imagens de diferentes fontes e datas.
+about[pt]=O Fast Grid Inspection organiza campanhas de inspeção visual no QGIS. Gere uma grade, distribua pontos ou delimite áreas por desenho e segmentação de um raster local.
+    Compare imagens lado a lado, consulte datas de captura da Esri e selecione edições do Wayback. O Google Earth abre no navegador na posição da amostra.
+    Configure classes, atalhos e fontes obrigatórias. Retome o trabalho, revise as pendências e exporte os resultados em GeoPackage, CSV ou GeoTIFF para áreas.
+    O LAPIG/UFG utilizou o FGI no Global Pasture Watch, em parceria com o WRI e a OpenGeoHub. A equipe também usou o FGI no Atlas dos Remanescentes de Vegetação do Estado de Goiás.
+    O processamento local utiliza GDAL e NumPy no ambiente Python do QGIS. O acesso a serviços de imagem e metadados requer conexão com a internet.
+tags[pt]=FGI, amostragem, inspeção visual, uso e cobertura da terra, pastagens, grade, pontos, segmentação, raster, Esri Wayback, Google Earth, land cover, sampling, grid
+description[es]=Clasifique el uso y la cobertura del suelo en celdas, puntos y áreas con imágenes de distintas fuentes y fechas.
+about[es]=Fast Grid Inspection permite clasificar el uso y la cobertura del suelo por celdas, puntos o áreas en QGIS. Cree cuadrículas, coloque puntos o dibuje y segmente un ráster local. Compare imágenes en paralelo, consulte fechas de captura de Esri y elija ediciones de Wayback. Abra Google Earth en la posición de la muestra en el navegador. Configure fuentes, clases y atajos. Revise las muestras pendientes y exporte archivos GeoPackage, CSV o GeoTIFF para áreas.
+    LAPIG/UFG utilizó FGI en Global Pasture Watch en colaboración con WRI y OpenGeoHub. El equipo también utilizó FGI en el Atlas dos Remanescentes de Vegetação do Estado de Goiás.
+    El procesamiento local utiliza GDAL y NumPy en el entorno Python de QGIS. Los servicios de imágenes y metadatos en línea requieren conexión a internet.
+tags[es]=FGI, muestreo, inspección visual, cobertura del suelo, pastizales, cuadrícula, puntos, segmentación, ráster, Esri Wayback, Google Earth
+description[fr]=Classez l’utilisation et la couverture du sol par cellule, point et zone à partir d’images de sources et de dates différentes.
+about[fr]=Fast Grid Inspection permet de classer l’utilisation et la couverture du sol dans QGIS par cellule, point ou zone. Créez des grilles, placez des points ou dessinez et segmentez un raster local. Comparez les images côte à côte, consultez les dates de prise de vue Esri et choisissez des versions Wayback. Ouvrez Google Earth dans le navigateur à la position de l’échantillon. Configurez les sources, les classes et les raccourcis. Révisez les échantillons en attente et exportez au format GeoPackage, CSV ou GeoTIFF pour les zones.
+    Le LAPIG/UFG a utilisé FGI pour Global Pasture Watch en partenariat avec le WRI et OpenGeoHub. L’équipe a également utilisé FGI pour l’Atlas dos Remanescentes de Vegetação do Estado de Goiás.
+    Le traitement local utilise GDAL et NumPy dans l’environnement Python de QGIS. Les services d’imagerie et de métadonnées en ligne nécessitent une connexion à Internet.
+tags[fr]=FGI, échantillonnage, inspection visuelle, couverture du sol, pâturages, grille, points, segmentation, raster, Esri Wayback, Google Earth
 author=Tharles de Sousa Andrade | LAPIG - UFG
 email=irtharles@gmail.com
-
-about=The QGIS Fast Grid Inspection plugin is a versatile tool designed to innovate the way users generate and classify samples. Originally developed to assist in the generation of samples for creating a comprehensive global map of pastures, its functionality extends far beyond just that.
-
-
-tracker=https://github.com/lapig-ufg/qgis-fgi-plugin/issues
+homepage=https://lapig-ufg.github.io/qgis-fgi-plugin/
 repository=https://github.com/lapig-ufg/qgis-fgi-plugin
-# End of mandatory metadata
-
-# Recommended items:
-
-hasProcessingProvider=no
-# Uncomment the following line and add your changelog:
-changelog=Fix image date selection.
-
-# Tags are comma separated with spaces allowed
-tags=samples, features, pixels, bing, google, grid
-
-homepage=https://github.com/lapig-ufg/qgis-fgi-plugin/wiki
-category=Plugins
+tracker=https://github.com/lapig-ufg/qgis-fgi-plugin/issues
+category=Raster
 icon=icon.png
-# experimental flag
+changelog=5.0.0
+    Support for QGIS 4 and QGIS 3.44.
+    Local campaigns with automatic saving, FID search, review and change history.
+    Inspection panel in Portuguese, English, Spanish and French, with tools grouped by task.
+    Keyboard classification, favorite classes, automatic advance and light and dark themes.
+    Points, cells and areas with assisted segmentation, splitting, merging and vertex editing.
+    Configurable imagery sources, comparison across dates and export by source.
+    4.0.2
+    Fixed an issue with image date selection.
+changelog[pt]=5.0.0
+    Compatibilidade com o QGIS 4 e o QGIS 3.44.
+    Campanhas locais com gravação automática, busca por FID, revisão e histórico de alterações.
+    Painel de inspeção em português, inglês, espanhol e francês, com ferramentas agrupadas por tarefa.
+    Classificação por teclado, classes favoritas, avanço automático e temas claro e escuro.
+    Pontos, células e áreas com segmentação assistida, divisão, união e edição de vértices.
+    Fontes de imagem configuráveis, comparação temporal e exportação por fonte.
+    4.0.2
+    Correção da seleção de datas das imagens.
+changelog[es]=5.0.0
+    Compatibilidad con QGIS 4 y QGIS 3.44.
+    Campañas locales con guardado automático, búsqueda por FID, revisión e historial de cambios.
+    Panel de inspección en portugués, inglés, español y francés, con herramientas agrupadas por tarea.
+    Clasificación mediante el teclado, clases favoritas, avance automático y temas claro y oscuro.
+    Puntos, celdas y áreas con segmentación asistida, división, unión y edición de vértices.
+    Fuentes de imágenes configurables, comparación temporal y exportación por fuente.
+    4.0.2
+    Corrección de un problema en la selección de fechas de las imágenes.
+changelog[fr]=5.0.0
+    Compatibilité avec QGIS 4 et QGIS 3.44.
+    Campagnes locales avec enregistrement automatique, recherche par FID, révision et historique des modifications.
+    Panneau d’inspection en portugais, anglais, espagnol et français, avec des outils regroupés par tâche.
+    Classification au clavier, classes favorites, avance automatique et thèmes clair et sombre.
+    Points, cellules et zones avec segmentation assistée, division, fusion et modification des sommets.
+    Sources d’images configurables, comparaison temporelle et exportation par source.
+    4.0.2
+    Correction d’un problème de sélection des dates des images.
 experimental=False
-
-# deprecated flag (applies to the whole plugin, not just a single version)
 deprecated=False
-
-# Since QGIS 3.8, a comma separated list of plugins to be installed
-# (or upgraded) can be specified.
-# Check the documentation for more information.
-# plugin_dependencies=
-
-Category of the plugin: Raster, Vector, Database or Web
-# category=
-
-# If the plugin can run on QGIS Server.
+hasProcessingProvider=False
 server=False
-

@@ -1,5 +1,0 @@
-<RCC>
-    <qresource prefix="/plugins/qgis-fgi-plugin" >
-        <file>icon.png</file>
-    </qresource>
-</RCC>

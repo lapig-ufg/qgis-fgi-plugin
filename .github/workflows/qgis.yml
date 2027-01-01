@@ -1,0 +1,15 @@
+name: Validação do FGI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        qgis: ["3.44.17", "4.0", "4.2.3-trixie", "4.4.1"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test-qgis QGIS_VERSION="${{ matrix.qgis }}"
+      - run: make test-installed QGIS_VERSION="${{ matrix.qgis }}"
